@@ -315,7 +315,7 @@
 
         function amcMasterDueList(filter = []) {
             $('#amcMasterDueTable').DataTable({
-                serverSide: false,
+                serverSide: true,
                 processing: true,
                 destroy: true,
                 responsive: true,
@@ -371,9 +371,9 @@
                         orderable: false
                     }
                 ],
-                order: [
-                    [3, 'asc']
-                ],
+                // order: [
+                //     [3, 'asc']
+                // ],
                 createdRow: function(row, data, index) {
                     $('td', row).eq(0).css('text-align', 'left');
                     $('td', row).eq(1).css('text-align', 'left');
