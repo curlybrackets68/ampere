@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\v1\InquiryDetailsController;
+use App\Http\Controllers\Api\v1\ServiceFeedbackController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -24,5 +25,6 @@ Route::prefix('v1')->group(function () {
     Route::post('check-inquiry', [InquiryDetailsController::class, 'checkInquiry']);
     Route::post('run-artisan', [InquiryDetailsController::class, 'runArtisan']);
     Route::post('add-inquiry-web-hook', [InquiryDetailsController::class, 'addInquiryWebHook']);
+    Route::post('service-feedback-web-hook', [ServiceFeedbackController::class, 'webhook']);
 
 });

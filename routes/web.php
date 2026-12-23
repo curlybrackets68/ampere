@@ -6,6 +6,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\AmcMasterController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ServiceFeedbackListController;
 use App\Models\Order;
 use Illuminate\Support\Facades\Route;
 
@@ -86,6 +87,7 @@ Route::middleware(['auth', 'CheckSession'])->group(function () {
 
 
     Route::get('amc-master-service', [ServiceController::class, 'index'])->name('amc-master-service.index');
+    Route::get('service-feedback', [ServiceFeedbackListController::class, 'index'])->name('service-feedback.index');
     Route::get('amc-master-service/service', [ServiceController::class, 'addService'])->name('amc-master-service.service');
     Route::get('amc-master-service/get-service-details-by-chassis-number', [ServiceController::class, 'getServiceDetailsByChassisNumber'])->name('amc-master-service.get-service-details-by-chassis-number');
     Route::post('amc-master-service/service/handle', [ServiceController::class, 'addServiceHandel'])->name('amc-master-service.handle');

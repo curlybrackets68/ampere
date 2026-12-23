@@ -440,6 +440,11 @@ class ServiceController extends Controller
             $this->sendMetaWhatsappMessage($amcMaster->contact_number, 'service_completed');
         }
 
+        // Service feedback (Yes / No) after every completed service
+        if ($status_id == $this->getArrayIdByName($this->statusArray, 'Completed')) {
+            $this->sendMetaWhatsappMessage($amcMaster->contact_number, 'service_feedback_msg');
+        }
+
         return redirect()->route('amc-master-service.index')->with('success', 'Service Update successfully!');
     }
 
